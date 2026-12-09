@@ -1,11 +1,7 @@
 {
-  "generated_at": "2026-12-09T10:24:07.088639+08:00",
-  "status": "ok",
+  "generated_at": "2026-12-10T01:36:01.742573+08:00",
+  "status": "closed",
   "details": {
-    "candidates": 39,
-    "selected_sectors": 5,
-    "fixed_resolved": 2,
-    "fixed_total": 9,
-    "mode": "previous"
+    "last_trading_date": "2026-12-09"
   }
 }
