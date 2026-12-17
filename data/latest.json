@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T18:44:54.738652+08:00",
+  "generated_at": "2026-12-18T04:59:14.175319+08:00",
   "report_date": "2026-12-17",
-  "mode": "noon",
+  "mode": "previous",
   "market_status": "open",
   "source": "个股行情与K线：腾讯财经优先，东方财富容灾；板块目录与公告：东方财富",
   "fixed_sectors": [
@@ -352,7 +352,7 @@
       "deviation_10d": 8.07,
       "deviation_30d": 4.54,
       "volume_ratio": 2.82,
-      "volume_pace": 2.82,
+      "volume_pace": 35.2,
       "signal": "放量突破",
       "score": 98,
       "source": "腾讯财经",
@@ -393,7 +393,7 @@
       "deviation_10d": 5.25,
       "deviation_30d": 3.03,
       "volume_ratio": 3.2,
-      "volume_pace": 3.2,
+      "volume_pace": 39.96,
       "signal": "放量突破",
       "score": 98,
       "source": "腾讯财经",
@@ -421,6 +421,47 @@
       ]
     },
     {
+      "code": "002681",
+      "name": "奋达科技",
+      "sector": "智能音箱",
+      "price": 4.54,
+      "pct": 2.71,
+      "volume": 62352800.0,
+      "amount": 284210000.0,
+      "avg3_volume": 53770733.333333336,
+      "return_10d": 11.82,
+      "return_20d": 14.65,
+      "deviation_10d": 8.07,
+      "deviation_30d": 8.49,
+      "volume_ratio": 1.31,
+      "volume_pace": 16.37,
+      "signal": "放量突破",
+      "score": 98,
+      "source": "腾讯财经",
+      "announcements": [
+        {
+          "title": "奋达科技:关于召开2026年第三次临时股东会的通知",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "奋达科技:第六届董事会第七次会议决议公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "奋达科技:关于拟续聘会计师事务所的公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "奋达科技:关于控股股东持股比例变动触及1%整数倍的公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "奋达科技:关于控股股东持股比例变动触及1%整数倍的公告",
+          "tone": "中性/待核实"
+        }
+      ]
+    },
+    {
       "code": "301383",
       "name": "天键股份",
       "sector": "智能音箱",
@@ -434,7 +475,7 @@
       "deviation_10d": 13.78,
       "deviation_30d": 10.71,
       "volume_ratio": 7.35,
-      "volume_pace": 7.35,
+      "volume_pace": 91.85,
       "signal": "放量突破",
       "score": 90,
       "source": "腾讯财经",
@@ -475,7 +516,7 @@
       "deviation_10d": 6.46,
       "deviation_30d": 3.42,
       "volume_ratio": 1.81,
-      "volume_pace": 1.81,
+      "volume_pace": 22.6,
       "signal": "弱转强",
       "score": 88,
       "source": "腾讯财经",
@@ -516,7 +557,7 @@
       "deviation_10d": 3.39,
       "deviation_30d": 2.29,
       "volume_ratio": 2.9,
-      "volume_pace": 2.9,
+      "volume_pace": 36.3,
       "signal": "弱转强",
       "score": 88,
       "source": "腾讯财经",
@@ -544,6 +585,47 @@
       ]
     },
     {
+      "code": "002045",
+      "name": "国光电器",
+      "sector": "智能音箱",
+      "price": 12.24,
+      "pct": 9.97,
+      "volume": 33464800.0,
+      "amount": 402830000.0,
+      "avg3_volume": 48145600.0,
+      "return_10d": 33.48,
+      "return_20d": 37.22,
+      "deviation_10d": 26.76,
+      "deviation_30d": 26.91,
+      "volume_ratio": 0.61,
+      "volume_pace": 7.59,
+      "signal": "放量突破",
+      "score": 80,
+      "source": "腾讯财经",
+      "announcements": [
+        {
+          "title": "国光电器:关于股票交易异常波动的公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "国光电器:2026年限制性股票激励计划实施考核管理办法",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "国光电器:上海锦天城(福州)律师事务所关于国光电器股份有限公司2026年限制性股票激励计划(草案)的法律意见书",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "国光电器:2026年限制性股票激励计划(草案)",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "国光电器:2026年限制性股票激励计划(草案)摘要",
+          "tone": "中性/待核实"
+        }
+      ]
+    },
+    {
       "code": "300968",
       "name": "格林精密",
       "sector": "智能音箱",
@@ -557,7 +639,7 @@
       "deviation_10d": 4.92,
       "deviation_30d": 4.3,
       "volume_ratio": 2.51,
-      "volume_pace": 2.51,
+      "volume_pace": 31.33,
       "signal": "趋势观察",
       "score": 55,
       "source": "腾讯财经",
@@ -585,47 +667,6 @@
       ]
     },
     {
-      "code": "002681",
-      "name": "奋达科技",
-      "sector": "智能音箱",
-      "price": 4.54,
-      "pct": 2.71,
-      "volume": 62352800.0,
-      "amount": 284210000.0,
-      "avg3_volume": 53770733.333333336,
-      "return_10d": 11.82,
-      "return_20d": 14.65,
-      "deviation_10d": 8.07,
-      "deviation_30d": 8.49,
-      "volume_ratio": 1.31,
-      "volume_pace": 1.31,
-      "signal": "趋势观察",
-      "score": 55,
-      "source": "腾讯财经",
-      "announcements": [
-        {
-          "title": "奋达科技:关于召开2026年第三次临时股东会的通知",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "奋达科技:第六届董事会第七次会议决议公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "奋达科技:关于拟续聘会计师事务所的公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "奋达科技:关于控股股东持股比例变动触及1%整数倍的公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "奋达科技:关于控股股东持股比例变动触及1%整数倍的公告",
-          "tone": "中性/待核实"
-        }
-      ]
-    },
-    {
       "code": "688332",
       "name": "中科蓝讯",
       "sector": "智能音箱",
@@ -639,7 +680,7 @@
       "deviation_10d": 7.56,
       "deviation_30d": 1.21,
       "volume_ratio": 0.03,
-      "volume_pace": 0.03,
+      "volume_pace": 0.37,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经",
@@ -680,7 +721,7 @@
       "deviation_10d": 6.91,
       "deviation_30d": 10.7,
       "volume_ratio": 1.79,
-      "volume_pace": 1.79,
+      "volume_pace": 22.33,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经（行情）/东方财富（K线）",
@@ -708,47 +749,6 @@
       ]
     },
     {
-      "code": "002861",
-      "name": "瀛通通讯",
-      "sector": "智能音箱",
-      "price": 12.17,
-      "pct": 3.75,
-      "volume": 16145300.0,
-      "amount": 195440000.0,
-      "avg3_volume": 11168833.333333334,
-      "return_10d": -7.73,
-      "return_20d": -2.33,
-      "deviation_10d": 3.88,
-      "deviation_30d": -3.29,
-      "volume_ratio": 2.19,
-      "volume_pace": 2.19,
-      "signal": "趋势观察",
-      "score": 48,
-      "source": "腾讯财经",
-      "announcements": [
-        {
-          "title": "瀛通通讯:关于股票交易异常波动的公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "瀛通通讯:2026年第二次临时股东会决议公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "瀛通通讯:北京市康达律师事务所关于瀛通通讯股份有限公司2026年第二次临时股东会的法律意见书",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "瀛通通讯:关于对外担保的进展公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "瀛通通讯:关于召开2026年第二次临时股东会的通知",
-          "tone": "中性/待核实"
-        }
-      ]
-    },
-    {
       "code": "000504",
       "name": "南华生物",
       "sector": "其他医疗服务",
@@ -762,7 +762,7 @@
       "deviation_10d": -0.55,
       "deviation_30d": -4.3,
       "volume_ratio": 0.75,
-      "volume_pace": 0.75,
+      "volume_pace": 9.35,
       "signal": "趋势观察",
       "score": 55,
       "source": "腾讯财经",
@@ -803,7 +803,7 @@
       "deviation_10d": 1.02,
       "deviation_30d": 0.25,
       "volume_ratio": 0.66,
-      "volume_pace": 0.66,
+      "volume_pace": 8.22,
       "signal": "趋势观察",
       "score": 55,
       "source": "腾讯财经",
@@ -844,7 +844,7 @@
       "deviation_10d": 13.19,
       "deviation_30d": 8.89,
       "volume_ratio": 0.03,
-      "volume_pace": 0.03,
+      "volume_pace": 0.43,
       "signal": "趋势观察",
       "score": 40,
       "source": "腾讯财经",
@@ -885,7 +885,7 @@
       "deviation_10d": 6.39,
       "deviation_30d": 19.09,
       "volume_ratio": 2.72,
-      "volume_pace": 2.72,
+      "volume_pace": 34.0,
       "signal": "放量突破",
       "score": 98,
       "source": "腾讯财经",
@@ -926,7 +926,7 @@
       "deviation_10d": 11.51,
       "deviation_30d": 34.12,
       "volume_ratio": 1.88,
-      "volume_pace": 1.88,
+      "volume_pace": 23.5,
       "signal": "放量突破",
       "score": 88,
       "source": "腾讯财经",
@@ -967,7 +967,7 @@
       "deviation_10d": 3.28,
       "deviation_30d": 4.29,
       "volume_ratio": 1.72,
-      "volume_pace": 1.72,
+      "volume_pace": 21.54,
       "signal": "弱转强",
       "score": 88,
       "source": "腾讯财经",
@@ -995,6 +995,47 @@
       ]
     },
     {
+      "code": "300079",
+      "name": "数码视讯",
+      "sector": "IPv6",
+      "price": 4.7,
+      "pct": 2.84,
+      "volume": 24114700.0,
+      "amount": 112560000.0,
+      "avg3_volume": 19673433.333333332,
+      "return_10d": -0.21,
+      "return_20d": 7.55,
+      "deviation_10d": 1.78,
+      "deviation_30d": 2.31,
+      "volume_ratio": 0.94,
+      "volume_pace": 11.75,
+      "signal": "弱转强",
+      "score": 88,
+      "source": "腾讯财经",
+      "announcements": [
+        {
+          "title": "数码视讯:关于变更签字注册会计师的公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "数码视讯:关于购买资产进展暨完成工商变更登记的公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "数码视讯:关于出售股票资产进展暨股份登记完成的公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "数码视讯:关于购买资产的公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "数码视讯:2026年三季度报告",
+          "tone": "中性/待核实"
+        }
+      ]
+    },
+    {
       "code": "002396",
       "name": "星网锐捷",
       "sector": "IPv6",
@@ -1008,7 +1049,7 @@
       "deviation_10d": 0.93,
       "deviation_30d": 4.95,
       "volume_ratio": 1.43,
-      "volume_pace": 1.43,
+      "volume_pace": 17.93,
       "signal": "弱转强",
       "score": 81,
       "source": "腾讯财经",
@@ -1036,6 +1077,47 @@
       ]
     },
     {
+      "code": "600198",
+      "name": "大唐电信",
+      "sector": "IPv6",
+      "price": 7.33,
+      "pct": 3.82,
+      "volume": 90558400.0,
+      "amount": 653920000.0,
+      "avg3_volume": 86849900.0,
+      "return_10d": 0.69,
+      "return_20d": 20.96,
+      "deviation_10d": -7.53,
+      "deviation_30d": 8.51,
+      "volume_ratio": 0.66,
+      "volume_pace": 8.21,
+      "signal": "弱转强",
+      "score": 81,
+      "source": "腾讯财经",
+      "announcements": [
+        {
+          "title": "大唐电信:大唐电信科技股份有限公司关于召开2027年第一次临时股东会的通知",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "大唐电信:大唐电信科技股份有限公司第九届董事会第二十九次会议决议公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "大唐电信:大唐电信科技股份有限公司关于2027年度日常关联交易预计的公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "大唐电信:大唐电信科技股份有限公司下属子公司重大诉讼进展公告",
+          "tone": "偏利空"
+        },
+        {
+          "title": "大唐电信:大唐电信科技股份有限公司2026年第七次临时股东会会议资料",
+          "tone": "中性/待核实"
+        }
+      ]
+    },
+    {
       "code": "300608",
       "name": "思特奇",
       "sector": "IPv6",
@@ -1049,11 +1131,15 @@
       "deviation_10d": 32.01,
       "deviation_30d": 37.06,
       "volume_ratio": 1.8,
-      "volume_pace": 1.8,
+      "volume_pace": 22.56,
       "signal": "放量突破",
       "score": 80,
       "source": "腾讯财经",
       "announcements": [
+        {
+          "title": "思特奇:股票交易异常波动公告",
+          "tone": "中性/待核实"
+        },
         {
           "title": "思特奇:第五届董事会第十四次会议决议公告",
           "tone": "中性/待核实"
@@ -1069,50 +1155,46 @@
         {
           "title": "思特奇:关于使用自有资金支付募投项目部分款项并以募集资金等额置换的公告",
           "tone": "中性/待核实"
-        },
-        {
-          "title": "思特奇:关于提前归还部分募集资金的公告",
-          "tone": "中性/待核实"
         }
       ]
     },
     {
-      "code": "300079",
-      "name": "数码视讯",
+      "code": "002268",
+      "name": "电科网安",
       "sector": "IPv6",
-      "price": 4.7,
-      "pct": 2.84,
-      "volume": 24114700.0,
-      "amount": 112560000.0,
-      "avg3_volume": 19673433.333333332,
-      "return_10d": -0.21,
-      "return_20d": 7.55,
-      "deviation_10d": 1.78,
-      "deviation_30d": 2.31,
-      "volume_ratio": 0.94,
-      "volume_pace": 0.94,
-      "signal": "趋势观察",
-      "score": 55,
+      "price": 26.02,
+      "pct": 10.02,
+      "volume": 127900700.0,
+      "amount": 3172380000.0,
+      "avg3_volume": 153814633.33333334,
+      "return_10d": 69.29,
+      "return_20d": 109.67,
+      "deviation_10d": 15.56,
+      "deviation_30d": 61.05,
+      "volume_ratio": 0.82,
+      "volume_pace": 10.22,
+      "signal": "放量突破",
+      "score": 80,
       "source": "腾讯财经",
       "announcements": [
         {
-          "title": "数码视讯:关于变更签字注册会计师的公告",
+          "title": "电科网安:股票交易异常波动公告",
           "tone": "中性/待核实"
         },
         {
-          "title": "数码视讯:关于购买资产进展暨完成工商变更登记的公告",
+          "title": "电科网安:股票交易异常波动公告",
           "tone": "中性/待核实"
         },
         {
-          "title": "数码视讯:关于出售股票资产进展暨股份登记完成的公告",
+          "title": "电科网安:中电科网络安全科技股份有限公司2026年第四次临时股东会决议公告",
           "tone": "中性/待核实"
         },
         {
-          "title": "数码视讯:关于购买资产的公告",
+          "title": "电科网安:中电科网络安全科技股份有限公司2026年第四次临时股东会法律意见书",
           "tone": "中性/待核实"
         },
         {
-          "title": "数码视讯:2026年三季度报告",
+          "title": "电科网安:关于参股公司收到中国人民银行《不予行政许可决定书》的公告",
           "tone": "中性/待核实"
         }
       ]
@@ -1131,7 +1213,7 @@
       "deviation_10d": 0.85,
       "deviation_30d": 8.78,
       "volume_ratio": 1.28,
-      "volume_pace": 1.28,
+      "volume_pace": 15.99,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经",
@@ -1159,47 +1241,6 @@
       ]
     },
     {
-      "code": "600198",
-      "name": "大唐电信",
-      "sector": "IPv6",
-      "price": 7.33,
-      "pct": 3.82,
-      "volume": 90558400.0,
-      "amount": 653920000.0,
-      "avg3_volume": 86849900.0,
-      "return_10d": 0.69,
-      "return_20d": 20.96,
-      "deviation_10d": -7.53,
-      "deviation_30d": 8.51,
-      "volume_ratio": 0.66,
-      "volume_pace": 0.66,
-      "signal": "趋势观察",
-      "score": 48,
-      "source": "腾讯财经",
-      "announcements": [
-        {
-          "title": "大唐电信:大唐电信科技股份有限公司关于召开2027年第一次临时股东会的通知",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "大唐电信:大唐电信科技股份有限公司第九届董事会第二十九次会议决议公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "大唐电信:大唐电信科技股份有限公司关于2027年度日常关联交易预计的公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "大唐电信:大唐电信科技股份有限公司下属子公司重大诉讼进展公告",
-          "tone": "偏利空"
-        },
-        {
-          "title": "大唐电信:大唐电信科技股份有限公司2026年第七次临时股东会会议资料",
-          "tone": "中性/待核实"
-        }
-      ]
-    },
-    {
       "code": "300921",
       "name": "南凌科技",
       "sector": "IPv6",
@@ -1213,7 +1254,7 @@
       "deviation_10d": 1.81,
       "deviation_30d": 5.89,
       "volume_ratio": 1.31,
-      "volume_pace": 1.31,
+      "volume_pace": 16.35,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经",
@@ -1241,47 +1282,6 @@
       ]
     },
     {
-      "code": "000063",
-      "name": "中兴通讯",
-      "sector": "IPv6",
-      "price": 27.51,
-      "pct": 0.88,
-      "volume": 48988700.0,
-      "amount": 1353230000.0,
-      "avg3_volume": 40725900.0,
-      "return_10d": -0.69,
-      "return_20d": 1.36,
-      "deviation_10d": 1.03,
-      "deviation_30d": 0.4,
-      "volume_ratio": 1.1,
-      "volume_pace": 1.1,
-      "signal": "趋势观察",
-      "score": 48,
-      "source": "腾讯财经",
-      "announcements": [
-        {
-          "title": "中兴通讯:根据一般性授权发行新H股",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "中兴通讯:第十届董事会第三十九次会议决议公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "中兴通讯:第十届董事会第三十八次会议决议公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "中兴通讯:关于认购紫金湛卢基金份额的公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "中兴通讯:关于按照《香港上市规则》公布2026年11月份证券变动月报表的公告",
-          "tone": "中性/待核实"
-        }
-      ]
-    },
-    {
       "code": "000710",
       "name": "贝瑞基因",
       "sector": "诊断服务",
@@ -1295,7 +1295,7 @@
       "deviation_10d": 6.25,
       "deviation_30d": 0.53,
       "volume_ratio": 5.16,
-      "volume_pace": 5.16,
+      "volume_pace": 64.53,
       "signal": "弱转强",
       "score": 88,
       "source": "腾讯财经",
@@ -1336,7 +1336,7 @@
       "deviation_10d": 3.13,
       "deviation_30d": 0.94,
       "volume_ratio": 1.48,
-      "volume_pace": 1.48,
+      "volume_pace": 18.49,
       "signal": "弱转强",
       "score": 88,
       "source": "腾讯财经",
@@ -1377,7 +1377,7 @@
       "deviation_10d": 1.79,
       "deviation_30d": -2.82,
       "volume_ratio": 1.16,
-      "volume_pace": 1.16,
+      "volume_pace": 14.56,
       "signal": "趋势观察",
       "score": 55,
       "source": "腾讯财经",
@@ -1418,7 +1418,7 @@
       "deviation_10d": 2.94,
       "deviation_30d": -1.44,
       "volume_ratio": 1.85,
-      "volume_pace": 1.85,
+      "volume_pace": 23.14,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经",
@@ -1459,7 +1459,7 @@
       "deviation_10d": 11.51,
       "deviation_30d": 34.12,
       "volume_ratio": 1.88,
-      "volume_pace": 1.88,
+      "volume_pace": 23.5,
       "signal": "放量突破",
       "score": 88,
       "source": "腾讯财经",
@@ -1500,7 +1500,7 @@
       "deviation_10d": 8.7,
       "deviation_30d": 14.36,
       "volume_ratio": 0.02,
-      "volume_pace": 0.02,
+      "volume_pace": 0.27,
       "signal": "趋势观察",
       "score": 55,
       "source": "腾讯财经",
@@ -1541,7 +1541,7 @@
       "deviation_10d": 3.29,
       "deviation_30d": 17.88,
       "volume_ratio": 0.01,
-      "volume_pace": 0.01,
+      "volume_pace": 0.08,
       "signal": "趋势观察",
       "score": 55,
       "source": "腾讯财经",
@@ -1582,7 +1582,7 @@
       "deviation_10d": 1.1,
       "deviation_30d": 1.46,
       "volume_ratio": 0.01,
-      "volume_pace": 0.01,
+      "volume_pace": 0.16,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经",
@@ -1623,7 +1623,7 @@
       "deviation_10d": 1.51,
       "deviation_30d": 6.89,
       "volume_ratio": 1.23,
-      "volume_pace": 1.23,
+      "volume_pace": 15.43,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经",
@@ -1664,7 +1664,7 @@
       "deviation_10d": 0.84,
       "deviation_30d": 6.26,
       "volume_ratio": 0.02,
-      "volume_pace": 0.02,
+      "volume_pace": 0.2,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经",
@@ -1705,7 +1705,7 @@
       "deviation_10d": 4.26,
       "deviation_30d": 16.78,
       "volume_ratio": 0.01,
-      "volume_pace": 0.01,
+      "volume_pace": 0.17,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经",
@@ -1746,7 +1746,7 @@
       "deviation_10d": 0.85,
       "deviation_30d": 8.78,
       "volume_ratio": 1.28,
-      "volume_pace": 1.28,
+      "volume_pace": 15.99,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经",
@@ -1787,7 +1787,7 @@
       "deviation_10d": 2.58,
       "deviation_30d": 17.28,
       "volume_ratio": 0.01,
-      "volume_pace": 0.01,
+      "volume_pace": 0.1,
       "signal": "趋势观察",
       "score": 45,
       "source": "腾讯财经",
@@ -1828,7 +1828,7 @@
       "deviation_10d": 2.9,
       "deviation_30d": 17.04,
       "volume_ratio": 1.37,
-      "volume_pace": 1.37,
+      "volume_pace": 17.11,
       "signal": "趋势观察",
       "score": 38,
       "source": "腾讯财经",
