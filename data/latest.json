@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T19:08:03.941129+08:00",
+  "generated_at": "2026-12-24T05:51:25.727054+08:00",
   "report_date": "2026-12-23",
-  "mode": "noon",
+  "mode": "previous",
   "market_status": "open",
   "source": "个股行情与K线：腾讯财经优先，东方财富容灾；板块目录与公告：东方财富",
   "fixed_sectors": [
@@ -346,7 +346,7 @@
       "deviation_10d": 2.63,
       "deviation_30d": 1.69,
       "volume_ratio": 5.41,
-      "volume_pace": 5.41,
+      "volume_pace": 67.65,
       "signal": "弱转强",
       "score": 81,
       "source": "腾讯财经",
@@ -374,47 +374,6 @@
       ]
     },
     {
-      "code": "300121",
-      "name": "阳谷华泰",
-      "sector": "橡胶助剂",
-      "price": 9.92,
-      "pct": -0.3,
-      "volume": 9108400.0,
-      "amount": 91370000.0,
-      "avg3_volume": 10210200.0,
-      "return_10d": 1.74,
-      "return_20d": 1.02,
-      "deviation_10d": -0.16,
-      "deviation_30d": -2.98,
-      "volume_ratio": 0.7,
-      "volume_pace": 0.7,
-      "signal": "趋势观察",
-      "score": 45,
-      "source": "腾讯财经（行情）/东方财富（K线）",
-      "announcements": [
-        {
-          "title": "阳谷华泰:关于第一期员工持股计划存续期届满暨终止的公告",
-          "tone": "偏利空"
-        },
-        {
-          "title": "阳谷华泰:关于为全资子公司提供担保的进展公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "阳谷华泰:关于为全资子公司提供担保的进展公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "阳谷华泰:关于接受子公司担保的公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "阳谷华泰:关于“阳谷转债”转股价格调整的公告",
-          "tone": "中性/待核实"
-        }
-      ]
-    },
-    {
       "code": "600467",
       "name": "好当家",
       "sector": "水产养殖",
@@ -428,7 +387,7 @@
       "deviation_10d": -1.54,
       "deviation_30d": 1.97,
       "volume_ratio": 1.18,
-      "volume_pace": 1.18,
+      "volume_pace": 14.69,
       "signal": "弱转强",
       "score": 81,
       "source": "腾讯财经",
@@ -469,7 +428,7 @@
       "deviation_10d": -5.33,
       "deviation_30d": 1.19,
       "volume_ratio": 1.37,
-      "volume_pace": 1.37,
+      "volume_pace": 17.18,
       "signal": "弱转强",
       "score": 81,
       "source": "腾讯财经",
@@ -510,7 +469,7 @@
       "deviation_10d": -5.83,
       "deviation_30d": -6.15,
       "volume_ratio": 1.08,
-      "volume_pace": 1.08,
+      "volume_pace": 13.46,
       "signal": "趋势观察",
       "score": 45,
       "source": "腾讯财经",
@@ -551,7 +510,7 @@
       "deviation_10d": 10.12,
       "deviation_30d": 18.49,
       "volume_ratio": 2.03,
-      "volume_pace": 2.03,
+      "volume_pace": 25.42,
       "signal": "放量突破",
       "score": 98,
       "source": "腾讯财经",
@@ -579,47 +538,6 @@
       ]
     },
     {
-      "code": "002186",
-      "name": "全 聚 德",
-      "sector": "餐饮",
-      "price": 9.51,
-      "pct": 1.28,
-      "volume": 8451800.0,
-      "amount": 80710000.0,
-      "avg3_volume": 6469733.333333333,
-      "return_10d": 8.81,
-      "return_20d": 17.26,
-      "deviation_10d": 2.29,
-      "deviation_30d": 8.66,
-      "volume_ratio": 1.27,
-      "volume_pace": 1.27,
-      "signal": "趋势观察",
-      "score": 55,
-      "source": "腾讯财经",
-      "announcements": [
-        {
-          "title": "全聚德:关于调整董事会专门委员会委员的公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "全聚德:2026年第一次临时股东会决议公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "全聚德:关于高级管理人员离任及聘任副总经理的公告",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "全聚德:北京市嘉源律师事务所关于中国全聚德(集团)股份有限公司2026年第一次临时股东会的法律意见书",
-          "tone": "中性/待核实"
-        },
-        {
-          "title": "全聚德:董事会第十届十一次(临时)会议决议公告",
-          "tone": "中性/待核实"
-        }
-      ]
-    },
-    {
       "code": "000721",
       "name": "西安饮食",
       "sector": "餐饮",
@@ -633,9 +551,9 @@
       "deviation_10d": 4.65,
       "deviation_30d": 42.64,
       "volume_ratio": 1.04,
-      "volume_pace": 1.04,
-      "signal": "趋势观察",
-      "score": 45,
+      "volume_pace": 13.04,
+      "signal": "弱转强",
+      "score": 78,
       "source": "腾讯财经",
       "announcements": [
         {
@@ -674,7 +592,7 @@
       "deviation_10d": -14.7,
       "deviation_30d": -23.52,
       "volume_ratio": 0.61,
-      "volume_pace": 0.61,
+      "volume_pace": 7.57,
       "signal": "趋势观察",
       "score": 45,
       "source": "腾讯财经",
@@ -702,24 +620,45 @@
       ]
     },
     {
-      "code": "200992",
-      "name": "中  鲁Ｂ",
-      "sector": "渔业",
-      "price": 1.67,
-      "pct": -0.6,
-      "volume": 8100.0,
-      "amount": 10000.0,
-      "avg3_volume": 21366.666666666668,
-      "return_10d": -1.18,
-      "return_20d": 8.44,
-      "deviation_10d": -0.3,
-      "deviation_30d": 3.62,
-      "volume_ratio": 0.24,
-      "volume_pace": 0.24,
-      "signal": "缩量回踩",
-      "score": 89,
+      "code": "002186",
+      "name": "全 聚 德",
+      "sector": "餐饮",
+      "price": 9.51,
+      "pct": 1.28,
+      "volume": 8451800.0,
+      "amount": 80710000.0,
+      "avg3_volume": 6469733.333333333,
+      "return_10d": 8.81,
+      "return_20d": 17.26,
+      "deviation_10d": 2.29,
+      "deviation_30d": 8.66,
+      "volume_ratio": 1.27,
+      "volume_pace": 15.91,
+      "signal": "放量滞涨",
+      "score": 40,
       "source": "腾讯财经",
-      "announcements": []
+      "announcements": [
+        {
+          "title": "全聚德:关于调整董事会专门委员会委员的公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "全聚德:2026年第一次临时股东会决议公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "全聚德:关于高级管理人员离任及聘任副总经理的公告",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "全聚德:北京市嘉源律师事务所关于中国全聚德(集团)股份有限公司2026年第一次临时股东会的法律意见书",
+          "tone": "中性/待核实"
+        },
+        {
+          "title": "全聚德:董事会第十届十一次(临时)会议决议公告",
+          "tone": "中性/待核实"
+        }
+      ]
     },
     {
       "code": "600467",
@@ -735,7 +674,7 @@
       "deviation_10d": -1.54,
       "deviation_30d": 1.97,
       "volume_ratio": 1.18,
-      "volume_pace": 1.18,
+      "volume_pace": 14.69,
       "signal": "弱转强",
       "score": 81,
       "source": "腾讯财经",
@@ -776,7 +715,7 @@
       "deviation_10d": -5.33,
       "deviation_30d": 1.19,
       "volume_ratio": 1.37,
-      "volume_pace": 1.37,
+      "volume_pace": 17.18,
       "signal": "弱转强",
       "score": 81,
       "source": "腾讯财经",
@@ -804,6 +743,26 @@
       ]
     },
     {
+      "code": "200992",
+      "name": "中  鲁Ｂ",
+      "sector": "渔业",
+      "price": 1.67,
+      "pct": -0.6,
+      "volume": 8100.0,
+      "amount": 10000.0,
+      "avg3_volume": 21366.666666666668,
+      "return_10d": -1.18,
+      "return_20d": 8.44,
+      "deviation_10d": -0.3,
+      "deviation_30d": 3.62,
+      "volume_ratio": 0.24,
+      "volume_pace": 3.02,
+      "signal": "趋势观察",
+      "score": 52,
+      "source": "腾讯财经",
+      "announcements": []
+    },
+    {
       "code": "000798",
       "name": "中水渔业",
       "sector": "渔业",
@@ -817,7 +776,7 @@
       "deviation_10d": -3.02,
       "deviation_30d": -4.12,
       "volume_ratio": 1.75,
-      "volume_pace": 1.75,
+      "volume_pace": 21.83,
       "signal": "趋势观察",
       "score": 48,
       "source": "腾讯财经",
@@ -858,7 +817,7 @@
       "deviation_10d": -5.83,
       "deviation_30d": -6.15,
       "volume_ratio": 1.08,
-      "volume_pace": 1.08,
+      "volume_pace": 13.46,
       "signal": "趋势观察",
       "score": 45,
       "source": "腾讯财经",
@@ -899,7 +858,7 @@
       "deviation_10d": -3.17,
       "deviation_30d": -3.38,
       "volume_ratio": 1.08,
-      "volume_pace": 1.08,
+      "volume_pace": 13.51,
       "signal": "趋势观察",
       "score": 45,
       "source": "腾讯财经",
@@ -940,7 +899,7 @@
       "deviation_10d": 11.52,
       "deviation_30d": 17.73,
       "volume_ratio": 1.58,
-      "volume_pace": 1.58,
+      "volume_pace": 19.75,
       "signal": "放量突破",
       "score": 98,
       "source": "腾讯财经",
@@ -981,7 +940,7 @@
       "deviation_10d": -9.35,
       "deviation_30d": -13.49,
       "volume_ratio": 0.73,
-      "volume_pace": 0.73,
+      "volume_pace": 9.14,
       "signal": "趋势观察",
       "score": 45,
       "source": "腾讯财经",
