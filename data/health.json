@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-25T05:55:53.752071+08:00",
+  "generated_at": "2026-12-25T19:23:24.037427+08:00",
   "status": "ok",
   "details": {
-    "candidates": 39,
+    "candidates": 13,
     "selected_sectors": 5,
-    "fixed_resolved": 5,
+    "fixed_resolved": 2,
     "fixed_total": 9,
-    "mode": "previous"
+    "mode": "noon"
   }
 }
