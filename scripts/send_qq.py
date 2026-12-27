@@ -17,7 +17,7 @@ from mail_report import render
 def report(test, now):
     day = "2026-12-25" if test else now.date().isoformat()
     if test:
-        body = Path("reports/2026-12-25-test.html").read_text(encoding="utf8")
+        body = render(json.loads(Path("reports/2026-12-25-themes.json").read_text(encoding="utf8")))
         if day not in body or "历史测试" not in body:
             raise ValueError("Invalid replay")
         return "【测试】A股盘后日报｜"+day, body

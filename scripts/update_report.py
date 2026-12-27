@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+from strength import discover, summary
 
 BASE="https://push2.eastmoney.com/api/qt/clist/get"
 KBASE="https://push2his.eastmoney.com/api/qt/stock/kline/get"
@@ -38,9 +39,9 @@ def get(url, params):
             time.sleep(2 ** attempt)
     raise last_error
 
-def clist(fs,pz=20,fid="f3"):
-    j=get(BASE,{"pn":1,"pz":pz,"po":1,"np":1,"fltt":2,"invt":2,"fid":fid,"fs":fs,
-                "fields":"f2,f3,f5,f6,f8,f10,f12,f14,f15,f16,f17,f18,f20,f21,f62,f184"})
+def clist(fs,pz=20,fid="f3",page=1):
+    j=get(BASE,{"pn":page,"pz":pz,"po":1,"np":1,"fltt":2,"invt":2,"fid":fid,"fs":fs,
+                "fields":"f2,f3,f5,f6,f8,f10,f12,f14,f15,f16,f17,f18,f20,f21,f62,f104,f105,f106,f184"})
     return (j.get("data") or {}).get("diff") or []
 
 def get_text(url, params=None, encoding="utf-8"):
@@ -350,10 +351,18 @@ def main():
     failures=[]
     for fs in ("m:90+t:2","m:90+t:3"):
         try:
-            group=clist(fs,500)
-            if not group:
-                raise ValueError("empty board list")
-            boards.extend(group)
+            known=set()
+            for page in range(1,21):
+                group=clist(fs,100,page=page)
+                if not group and page==1: raise ValueError("empty board list")
+                new=[x for x in group if x.get("f12") and x["f12"] not in known]
+                if not new:
+                    if group: failures.append(fs+": duplicate page")
+                    break
+                boards.extend(new)
+                known.update(x["f12"] for x in new)
+                if len(group)<100: break
+                time.sleep(.35)
         except Exception as exc:
             failures.append(fs+": "+str(exc))
     if not boards:
@@ -367,25 +376,15 @@ def main():
     market_hot=sorted(all_boards,key=lambda x:num(x.get("f3"),-999),reverse=True)[:5]
     fixed=resolve_fixed(all_boards)
     fixed_resolved=[b for b in fixed if b.get("resolved")]
-    pool=[];seen=set()
-    for b in fixed_resolved+market_hot:
-        if b.get("f12") not in seen:
-            seen.add(b.get("f12"));pool.append(dict(b))
-    pct_norm=normalize([b.get("f3") for b in pool])
-    flow_norm=normalize([(num(b.get("f62"))/max(1,num(b.get("f6"))))*100 for b in pool])
-    amount_norm=normalize([num(b.get("f6")) for b in pool])
-    for i,b in enumerate(pool):
-        b["heat_score"]=round(pct_norm[i]*55+flow_norm[i]*25+amount_norm[i]*20,1)
-    selected=sorted(pool,key=lambda x:x["heat_score"],reverse=True)[:5]
+    selected=discover(all_boards,clist,failures)
+    pool=selected
     flow_rows=[b for b in all_boards if b.get("f62") is not None]
     inflow=sorted(flow_rows,key=lambda x:num(x.get("f62")),reverse=True)[:5]
     outflow=sorted(flow_rows,key=lambda x:float(x.get("f62") or 0))[:5]
     candidates=[]
     history={}
     for b in selected:
-        try: rows=clist("b:"+b["f12"],18)
-        except Exception as exc:
-            print("skip board",b.get("f14"),exc);continue
+        rows=list({x["f12"]:x for x in b["pair"]+b["members"] if x.get("f12")}.values())
         scored=[]
         for row in rows[:14]:
             if not re.match(r"^(00|60)",str(row.get("f12",""))) or re.search(r"ST|退",row.get("f14",""),re.I): continue
@@ -397,21 +396,10 @@ def main():
         scored.sort(key=lambda x:x["score"],reverse=True)
         for item in scored[:10]: item["announcements"]=announcements(item["code"])
         candidates.extend(scored[:10])
-    if mode=="close":
-        if len(fixed_resolved)<len(fixed):
-            failures.append(f"固定板块匹配 {len(fixed_resolved)}/{len(fixed)}")
-        for code,name in [("600172","黄河旋风"),("603127","昭衍新药"),("000823","超声电子")]:
-            if any(x["code"]==code for x in candidates): continue
-            try:
-                item=analyze({"f12":code,"f14":name},"重点观察",history,report_date)
-                if item:
-                    item["announcements"]=announcements(code)
-                    candidates.append(item)
-            except Exception as exc:
-                print("focus unavailable",code,exc)
+    if not selected:
+        failures.append("无足够板块样本")
     if not candidates:
-        write_health("degraded",{"stage":"candidates","error":"没有有效候选数据"})
-        raise RuntimeError("无可用行情，保留最近快照")
+        failures.append("日线策略样本缺失")
     if failures:
         print("::warning::板块目录不完整: "+"; ".join(failures))
     hot_stocks=[]
@@ -424,7 +412,10 @@ def main():
         hot_stocks=hot_stocks[:10]
     except Exception as exc:
         print("hot stocks unavailable",exc)
-    payload={"generated_at":now.isoformat(),"board_errors":failures,"report_date":report_date,"mode":mode,"market_status":"open",
+    weak=[{"name":b["f14"],"pct":num(b.get("f3"))} for b in sorted(all_boards,key=lambda b:num(b.get("f3")))[:3] if num(b.get("f3"))<0]
+    payload={"weak_themes":weak,"themes":[summary(b) for b in selected],"board_count":len(all_boards),
+             "positive_count":sum(num(b.get("f3"))>0 for b in all_boards),
+             "generated_at":now.isoformat(),"board_errors":failures,"report_date":report_date,"mode":mode,"market_status":"open",
              "source":"个股行情与K线：腾讯财经优先，东方财富容灾；板块目录与公告：东方财富",
              "fixed_sectors":[{"code":b.get("f12",""),"name":b.get("display_name") or b["f14"],"pct":b.get("f3"),"resolved":bool(b.get("resolved"))} for b in fixed],
              "hot_sectors":[{"code":b["f12"],"name":b["f14"],"pct":b.get("f3")} for b in market_hot],

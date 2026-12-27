@@ -39,7 +39,7 @@ jobs:
         run: python scripts/update_report.py
       - name: Replay 2026-12-25 without live data
         if: inputs.report_mode == 'replay'
-        run: python scripts/mail_report.py reports/2026-12-25-1918.json > replay.html
+        run: python scripts/mail_report.py reports/2026-12-25-themes.json > replay.html
       - uses: actions/upload-artifact@v4
         if: inputs.report_mode == 'replay'
         with:
