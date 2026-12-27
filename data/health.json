@@ -1,8 +1,12 @@
 {
-  "generated_at": "2026-12-26T05:52:06.295628+08:00",
-  "status": "degraded",
+  "generated_at": "2026-12-28T02:16:11.307492+08:00",
+  "status": "ok",
   "details": {
-    "stage": "board_list",
-    "error": "HTTP Error 502: Bad Gateway"
+    "errors": [],
+    "candidates": 14,
+    "selected_sectors": 5,
+    "fixed_resolved": 2,
+    "fixed_total": 9,
+    "mode": "manual"
   }
 }
