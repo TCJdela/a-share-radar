@@ -9,7 +9,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
   <script defer src="./auth-config.js?v=13ab70d"></script>
   <script defer src="./auth.js?v=auth-1"></script>
-  <script defer src="./app.js?v=ui-11"></script>
+  <script defer src="./app.js?v=stats-12"></script>
 </head>
 <body>
 <div class="login-shell" id="loginShell" hidden>
@@ -100,18 +100,18 @@
   </section>
 
   <section id="strategy" class="view">
-    <div class="page-head"><div><h2>策略选股</h2><p>基于腾讯行情的价格、量能、均线、波动率和动量指标，从活跃股票池中筛选。</p></div><button class="btn" id="strategyHsToggle">只显示沪深</button></div>
+    <div class="page-head"><div><h2>策略选股</h2><p>使用已收盘日线，15:05 前仅看上一交易日。按命中策略数和波动率排序。</p></div><button class="btn" id="strategyHsToggle">只显示沪深</button></div>
     <div class="strategy-grid">
-      <article class="card strategy-card"><h3>趋势突破</h3><p>突破近20日高点、量能确认且均线多头，回避短期偏离过大的股票。</p><div class="strategy-meta"><span class="tag good">右侧确认</span><span class="tag">中高波动</span></div><button class="btn primary" data-strategy="breakout">应用策略</button></article>
-      <article class="card strategy-card"><h3>缩量回踩</h3><p>上涨趋势中回踩20日线附近，成交量低于近期均量，寻找卖压衰竭。</p><div class="strategy-meta"><span class="tag good">盈亏比较优</span><span class="tag">等待转强</span></div><button class="btn primary" data-strategy="pullback">应用策略</button></article>
-      <article class="card strategy-card"><h3>弱转强</h3><p>前一交易日走弱后当日重新放量上涨，强调短线资金态度变化。</p><div class="strategy-meta"><span class="tag warn">短线</span><span class="tag">需板块共振</span></div><button class="btn primary" data-strategy="reversal">应用策略</button></article>
-      <article class="card strategy-card"><h3>低波动趋势</h3><p>均线多头、20日收益为正，同时年化波动率和技术偏离处于温和区域。</p><div class="strategy-meta"><span class="tag good">稳健观察</span><span class="tag">趋势</span></div><button class="btn primary" data-strategy="lowvol">应用策略</button></article>
-      <article class="card strategy-card"><h3>超跌修复</h3><p>RSI进入偏低区域后价格转正，仅用于高风险反弹观察，不等同于反转。</p><div class="strategy-meta"><span class="tag risk">高风险</span><span class="tag">左侧</span></div><button class="btn primary" data-strategy="oversold">应用策略</button></article>
+      <article class="card strategy-card"><h3>历史达标合选</h3><p>胜率 ≥55%、平均净收益为正，至少 30 笔，覆盖 15 个信号日和 8 只股票。</p><button class="btn primary" data-strategy="verified">筛选达标策略</button></article>
+      <article class="card strategy-card"><h3>缩量回踩再转强</h3><p>前日缩量回踩，守住20日线，随后量能恢复并突破前日高点。</p><button class="btn primary" data-strategy="pullback">单独观察</button></article>
+      <article class="card strategy-card"><h3>低波趋势回升</h3><p>均线多头，20日年化波动低于35%，回升至5日线上方。</p><button class="btn primary" data-strategy="lowvol">单独观察</button></article>
+      <article class="card strategy-card"><h3>平台放量突破</h3><p>突破前20日窄幅平台，量能为前5日均量的1.35–2.8倍。</p><button class="btn primary" data-strategy="breakout">单独观察</button></article>
+      <article class="card strategy-card"><h3>弱转强</h3><p>前日收跌，今日涨幅至少2%，放量收复前日高点。</p><button class="btn primary" data-strategy="reversal">单独观察</button></article>
     </div>
     <div class="card">
-      <div class="panel-title"><div><h3 id="strategyTitle">策略结果</h3><p>每次扫描成交活跃的沪深股票池；行情请求按4只一批执行，失败会写入接口日志。</p></div></div>
-      <div class="strategy-progress" id="strategyProgress">请选择一个策略开始筛选。</div>
-      <div class="table-wrap"><table><thead><tr><th>股票</th><th>策略 / 形态</th><th>现价</th><th>涨幅</th><th>成交量</th><th>成交额</th><th>3日均量</th><th>10日</th><th>20日</th><th>偏离10/30</th><th>评分</th><th>操作</th></tr></thead><tbody id="strategyRows"><tr><td colspan="12" class="empty">尚未运行策略</td></tr></tbody></table></div>
+      <div class="panel-title"><div><h3 id="strategyTitle">策略结果</h3><p>自选优先，最多120只。最近最多250根日线，次日开盘至第5日收盘，扣0.3%模拟成本。同股同策略持有期不重复计入，跳过进出日一字行情。当前股票池回看有选择偏差，未做样本外验证，历史胜率不代表未来。</p></div></div>
+      <div id="strategyStats"></div><div class="strategy-progress" id="strategyProgress">请选择一个策略开始筛选。</div>
+      <div class="table-wrap"><table><thead><tr><th>股票</th><th>策略 / 形态</th><th>收盘价</th><th>涨幅</th><th>成交量</th><th>成交额</th><th>3日均量</th><th>10日</th><th>20日</th><th>偏离10/30</th><th>命中数</th><th>操作</th></tr></thead><tbody id="strategyRows"><tr><td colspan="12" class="empty">尚未运行策略</td></tr></tbody></table></div>
     </div>
   </section>
 

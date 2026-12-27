@@ -145,7 +145,7 @@ def avg(items):
 def session_progress(now=None):
     now=now or datetime.now(ZoneInfo("Asia/Shanghai"))
     minute=now.hour*60+now.minute
-    if minute < 570: return 0.08
+    if minute < 570: return 1.0
     if minute <= 690: return max(0.08,(minute-570)/240)
     if minute < 780: return 0.5
     if minute <= 900: return 0.5+(minute-780)/240
@@ -324,7 +324,12 @@ def main():
     mode=os.getenv("REPORT_MODE","manual")
     update_events()
     trade_date=market_trade_date()
-    if mode=="noon" and (now.weekday()>=5 or trade_date!=now.date()):
+    if trade_date is None:
+        write_health("degraded",{"stage":"trade_date","error":"无法确认交易日期"})
+        raise RuntimeError("无法确认交易日期，保留最近快照")
+    if mode=="noon" and now.hour>=13:
+        mode="delayed" if now.hour<15 else "close"
+    if mode in ("noon","delayed","close") and (now.weekday()>=5 or trade_date!=now.date()):
         payload={"generated_at":now.isoformat(),"report_date":now.date().isoformat(),"mode":mode,
                  "market_status":"closed","last_trading_date":trade_date.isoformat() if trade_date else None,
                  "source":"交易日由指数行情日期校验","hot_sectors":[],"selected_sectors":[],"candidates":[],
@@ -335,11 +340,19 @@ def main():
         write_health("closed",{"last_trading_date":payload["last_trading_date"]})
         print("market closed",payload["last_trading_date"]);return
     report_date=(trade_date if mode=="previous" and trade_date else now.date()).isoformat()
-    try:
-        boards=clist("m:90+t:2",500)+clist("m:90+t:3",500)
-    except Exception as exc:
-        write_health("degraded",{"stage":"board_list","error":str(exc)})
-        print("market snapshot unavailable; preserving previous snapshot",exc);return
+    boards=[]
+    failures=[]
+    for fs in ("m:90+t:2","m:90+t:3"):
+        try:
+            group=clist(fs,500)
+            if not group:
+                raise ValueError("empty board list")
+            boards.extend(group)
+        except Exception as exc:
+            failures.append(fs+": "+str(exc))
+    if not boards:
+        write_health("degraded",{"stage":"board_list","error":"; ".join(failures)})
+        raise RuntimeError("板块目录不可用，保留最近快照: "+"; ".join(failures))
     unique={}
     for b in boards:
         name=b.get("f14")
@@ -376,6 +389,11 @@ def main():
         scored.sort(key=lambda x:x["score"],reverse=True)
         for item in scored[:10]: item["announcements"]=announcements(item["code"])
         candidates.extend(scored[:10])
+    if not candidates:
+        write_health("degraded",{"stage":"candidates","error":"没有有效候选数据"})
+        raise RuntimeError("无可用行情，保留最近快照")
+    if failures:
+        print("::warning::板块目录不完整: "+"; ".join(failures))
     hot_stocks=[]
     try:
         stocks=clist("m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23",150,"f6")
@@ -386,7 +404,7 @@ def main():
         hot_stocks=hot_stocks[:10]
     except Exception as exc:
         print("hot stocks unavailable",exc)
-    payload={"generated_at":now.isoformat(),"report_date":report_date,"mode":mode,"market_status":"open",
+    payload={"generated_at":now.isoformat(),"board_errors":failures,"report_date":report_date,"mode":mode,"market_status":"open",
              "source":"个股行情与K线：腾讯财经优先，东方财富容灾；板块目录与公告：东方财富",
              "fixed_sectors":[{"code":b.get("f12",""),"name":b.get("display_name") or b["f14"],"pct":b.get("f3"),"resolved":bool(b.get("resolved"))} for b in fixed],
              "hot_sectors":[{"code":b["f12"],"name":b["f14"],"pct":b.get("f3")} for b in market_hot],
@@ -399,7 +417,7 @@ def main():
     Path("data").mkdir(exist_ok=True);Path("reports").mkdir(exist_ok=True)
     Path("data/latest.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
     Path("reports",now.strftime("%Y-%m-%d-%H%M")+".json").write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
-    write_health("ok",{"candidates":len(candidates),"selected_sectors":len(selected),"fixed_resolved":len(fixed_resolved),"fixed_total":len(fixed),"mode":mode})
+    write_health("partial" if failures else "ok",{"errors":failures,"candidates":len(candidates),"selected_sectors":len(selected),"fixed_resolved":len(fixed_resolved),"fixed_total":len(fixed),"mode":mode})
     print("generated",now.strftime("%Y-%m-%d-%H%M"),len(candidates))
 
 if __name__=="__main__":

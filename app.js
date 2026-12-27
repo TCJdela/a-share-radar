@@ -98,7 +98,7 @@ function jsonp(url,params,timeout){
 function clist(fs,pz,fid){
   return jsonp(API.list,{pn:1,pz:pz||20,po:1,np:1,fltt:2,invt:2,fid:fid||"f3",fs:fs,fields:"f2,f3,f5,f6,f8,f10,f12,f14,f15,f16,f17,f18,f20,f21,f62,f184"}).then(function(j){var rows=j&&j.data&&j.data.diff?j.data.diff:[];if(!rows.length)throw new Error("板块/市场列表为空");return rows}).catch(function(e){logApi("error","东方财富","市场列表",fs,e);throw e});
 }
-function isHuShen(code){return/^[036]/.test(String(code))}
+function isHuShen(code){return/^(00|60)/.test(String(code))}
 function symbol(code){return(/^(4|8|92)/.test(code)?"bj":/^(6|9)/.test(code)?"sh":"sz")+code}
 function rawGlobalScript(url,globalName,timeout){
   timeout=timeout||15000;return new Promise(function(resolve,reject){
@@ -386,11 +386,11 @@ function renderTodayBrief(){
   if(closed){box.innerHTML='<div class="today-alert closed"><b>今日休市</b><span>最近交易日 '+esc(j.last_trading_date||"--")+'，页面未生成实时行情。</span></div>';return}
   var uniqueToday={};rows.forEach(function(x){if(!uniqueToday[x.code])uniqueToday[x.code]=x});rows=Object.keys(uniqueToday).map(function(k){return uniqueToday[k]});
   var signals={};rows.forEach(function(x){signals[x.signal]=(signals[x.signal]||0)+1});
-  box.innerHTML='<div class="today-kpi"><span>综合关注池最强板块</span><b>'+esc(selected.slice(0,3).map(function(x){return x.name}).join(" / ")||"--")+'</b></div><div class="today-kpi"><span>候选股票</span><b>'+rows.length+' 只</b></div><div class="today-kpi"><span>结构信号</span><b>'+esc(Object.keys(signals).slice(0,3).map(function(k){return k+" "+signals[k]}).join(" · ")||"--")+'</b></div><div class="today-kpi"><span>数据模式</span><b>'+(j.mode==="noon"?"午间快照":j.mode==="previous"?"前日复盘":"最新快照")+'</b></div>';
+  box.innerHTML='<div class="today-kpi"><span>综合关注池最强板块</span><b>'+esc(selected.slice(0,3).map(function(x){return x.name}).join(" / ")||"--")+'</b></div><div class="today-kpi"><span>候选股票</span><b>'+rows.length+' 只</b></div><div class="today-kpi"><span>结构信号</span><b>'+esc(Object.keys(signals).slice(0,3).map(function(k){return k+" "+signals[k]}).join(" · ")||"--")+'</b></div><div class="today-kpi"><span>数据模式</span><b>'+(j.mode==="close"?"收盘快照":j.mode==="delayed"?"延迟快照":j.mode==="noon"?"午间快照":j.mode==="previous"?"前日复盘":"最新快照")+'</b></div>';
 }
 async function loadServerHealth(){
   var box=$("#serverHealth");if(!box)return;
-  try{var res=await fetch("./data/health.json?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw new Error();var j=await res.json(),age=(Date.now()-new Date(j.generated_at).getTime())/60000;box.innerHTML='<div><span>后台任务</span><b class="'+(j.status==="ok"?"up":j.status==="closed"?"flat":"down")+'">'+esc(j.status||"未知")+'</b></div><div><span>最后更新</span><b>'+new Date(j.generated_at).toLocaleString("zh-CN",{hour12:false,timeZone:"Asia/Shanghai"})+'</b></div><div><span>快照年龄</span><b>'+fmt(age,0)+' 分钟</b></div><div><span>候选 / 板块 / 固定匹配</span><b>'+esc((j.details&&j.details.candidates||0)+" / "+(j.details&&j.details.selected_sectors||0)+" / "+(j.details&&j.details.fixed_resolved||0)+"/"+(j.details&&j.details.fixed_total||0))+'</b></div>'}
+  try{var res=await fetch("./data/health.json?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw new Error();var j=await res.json(),age=(Date.now()-new Date(state.snapshot?.generated_at||j.generated_at).getTime())/60000;box.innerHTML='<div><span>后台任务</span><b class="'+(j.status==="ok"?"up":j.status==="closed"?"flat":"down")+'">'+esc(j.status||"未知")+'</b></div><div><span>最后更新</span><b>'+new Date(j.generated_at).toLocaleString("zh-CN",{hour12:false,timeZone:"Asia/Shanghai"})+'</b></div><div><span>快照年龄</span><b>'+fmt(age,0)+' 分钟</b></div><div><span>异常原因</span><b>'+esc(j.details?.error||j.details?.errors?.join("; ")||"—")+'</b></div><div><span>候选 / 板块 / 固定匹配</span><b>'+esc((j.details&&j.details.candidates||0)+" / "+(j.details&&j.details.selected_sectors||0)+" / "+(j.details&&j.details.fixed_resolved||0)+"/"+(j.details&&j.details.fixed_total||0))+'</b></div>'}
   catch(e){box.innerHTML='<div class="empty compact">后台健康记录尚未生成</div>'}
 }
 async function loadSnapshot(){
@@ -413,33 +413,129 @@ function snapshotForBoard(board){
   var rows=(state.snapshot.candidates||[]).filter(function(x){return x.sector===(board.name||board.label)||x.sector===board.label}).map(snapshotRow);
   return rows.slice(0,10);
 }
+// Same closed-bar rules for live screening and historical replay.
 var STRATEGIES={
-  breakout:{name:"趋势突破",test:function(x){return x.signal==="放量突破"&&x.d10<12&&x.r20<35}},
-  pullback:{name:"缩量回踩",test:function(x){return x.signal==="缩量回踩"&&(!isFinite(x.rsi14)||(x.rsi14>38&&x.rsi14<72))}},
-  reversal:{name:"弱转强",test:function(x){return x.signal==="弱转强"||(x.pct>2&&x.prevPct<0&&x.volumePace>1)}},
-  lowvol:{name:"低波动趋势",test:function(x){return x.ma5>x.ma10&&x.ma10>x.ma20&&x.r20>3&&x.r20<25&&x.vol20<42&&x.d10>0&&x.d10<9}},
-  oversold:{name:"超跌修复",test:function(x){return x.rsi14<38&&x.pct>0&&x.r20<0}}
+  pullback:{name:"缩量回踩再转强",test:f=>f.prev.close<f.before.close && f.prev.volume<f.avg*.9 &&
+    f.prev.low<=f.ma10*1.02 && f.prev.close>=f.ma20 && f.price>f.prev.high && f.vr>=1 && f.d10<6},
+  lowvol:{name:"低波趋势回升",test:f=>f.ma5>f.ma10 && f.vol20<35 && f.r20<18 &&
+    f.prev.close<=f.ma5 && f.price>f.ma5 && f.d10<4 && f.vr>=.85 && f.vr<=1.8},
+  breakout:{name:"平台放量突破",test:f=>f.ma5>f.ma10 && f.price>f.top && f.price<=f.top*1.035 &&
+    f.top/f.bottom<1.19 && f.vr>=1.35 && f.vr<=2.8 && f.location>=.75 && f.d10<8},
+  reversal:{name:"弱转强",test:f=>f.prev.close<f.before.close && f.price>f.prev.high && f.pct>=2 && f.vr>=1.2 && f.d10<7}
 };
+function features(k,i){
+  var bars=k.slice(i-20,i+1), prior=bars.slice(0,-1), last=k[i], prev=k[i-1];
+  var ma=n=>mean(bars.slice(-n).map(x=>x.close)), avg=mean(prior.slice(-5).map(x=>x.volume));
+  return {prev,before:k[i-2],price:last.close,avg,ma5:ma(5),ma10:ma(10),ma20:ma(20),
+    pct:100*(last.close/prev.close-1),r20:100*(last.close/bars[0].close-1),d10:100*(last.close/ma(10)-1),
+    top:Math.max(...prior.map(x=>x.high)),bottom:Math.min(...prior.map(x=>x.low)),
+    vr:last.volume/avg,vol20:annualVol(bars),location:(last.close-last.low)/(last.high-last.low)};
+}
+function hits(k,i){
+  var f=features(k,i);
+  if(!(f.ma10>f.ma20 && f.price>f.ma10 && f.r20>2 && f.r20<30 &&
+       f.pct>0 && f.pct<8 && f.location>=.6 && f.vol20<65 && f.vr<3))return [];
+  return Object.keys(STRATEGIES).filter(key=>STRATEGIES[key].test(f));
+}
+function replay(rows){
+  var stats={};
+  for(let key of Object.keys(STRATEGIES)){
+    var returns=[],dates=new Set(),stocks=new Set(),blocked=0;
+    for(let x of rows){
+      let k=x.k;
+      for(let i=30;i+5<k.length;i++){
+        if(!x.hits[i].includes(key))continue;
+        let entry=k[i+1],exit=k[i+5];
+        if(entry.high===entry.low || exit.high===exit.low){blocked++;continue}
+        returns.push(100*(exit.close/entry.open-1)-.3);
+        dates.add(k[i].date);stocks.add(x.code);i+=4;
+      }
+    }
+    let n=returns.length,wins=returns.filter(r=>r>0).length,rate=n?wins/n:0,avg=mean(returns);
+    let sufficient=n>=30 && dates.size>=15 && stocks.size>=8;
+    stats[key]={n,wins,rate,avg,blocked,sufficient,passed:sufficient && rate>=.55 && avg>0};
+  }
+  return stats;
+}
+function closedBars(k,now){
+  let bj=new Date(now+8*3600000).toISOString(),day=bj.slice(0,10);
+  return k.filter(b=>b.date<day || (b.date===day && bj.slice(11,16)>="15:05"));
+}
+function validBars(k){
+  return k.length>=36 && k.every((b,i)=>/^\d{4}-\d\d-\d\d$/.test(b.date) && (!i||b.date>k[i-1].date) &&
+    [b.open,b.high,b.low,b.close,b.volume].every(v=>Number.isFinite(v)&&v>0) &&
+    b.low<=Math.min(b.open,b.close) && b.high>=Math.max(b.open,b.close));
+}
 function setHsOnly(value){
+  if(state.hsOnly!==value){scanCache=null;state.strategyRows=[];$("#strategyStats").textContent="";$("#strategyProgress").textContent="范围已变更，请重新筛选";renderTable("#strategyRows",[],false)}
   state.hsOnly=value;saveStore("ashare.hsOnly",value);
   ["#hsOnlyToggle","#strategyHsToggle"].forEach(function(id){var b=$(id);if(b){b.classList.toggle("active",value);b.textContent=value?"✓ 只显示沪深":"只显示沪深"}});
   renderTable("#candidateRows",state.candidates,false);renderTable("#watchRows",state.watchRows,true);if(state.strategyRows.length)renderTable("#strategyRows",state.strategyRows,false);if($("#globalSearch").value)runSearch($("#globalSearch").value);
 }
+var scanCache=null;
 async function runStrategy(key){
-  var rule=STRATEGIES[key];if(!rule)return;switchView("strategy");$("#strategyTitle").textContent=rule.name+" · 筛选结果";$("#strategyRows").innerHTML='<tr><td colspan="12" class="empty">正在建立活跃股票池...</td></tr>';
-  $$("[data-strategy]").forEach(function(b){b.disabled=true});var progress=$("#strategyProgress");
+  switchView("strategy");
+  let progress=$("#strategyProgress"),main=state.hsOnly,now=Date.now();
+  state.strategyRows=[];
+  $("#strategyTitle").textContent=key==="verified"?"历史达标策略合选":STRATEGIES[key].name;
+  $("#strategyRows").innerHTML='<tr><td colspan="12">正在读取日线…</td></tr>';
+  let buttons=$$("[data-strategy],#strategyHsToggle,#hsOnlyToggle");
+  buttons.forEach(b=>b.disabled=true);
   try{
-    var market=[];try{market=await clist("m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23",50,"f6")}catch(sourceError){market=(state.snapshot&&state.snapshot.candidates||[]).map(function(x){return{f12:x.code,f14:x.name}})}var seen={},pool=[];
-    market.concat(state.candidates).concat(state.watch).forEach(function(x){var code=x.f12||x.code,name=x.f14||x.name;if(!/^\d{6}$/.test(code)||seen[code]||(state.hsOnly&&!isHuShen(code)))return;seen[code]=1;pool.push({code:code,name:name,sector:"策略池"})});
-    pool=pool.slice(0,40);var done=0,rows=[];
-    for(var i=0;i<pool.length;i+=4){var batch=await Promise.all(pool.slice(i,i+4).map(async function(x){try{return await analyze(x)}catch(e){logApi("error","系统","策略分析",x.code,e);return null}finally{done++;progress.innerHTML="正在应用 <b>"+esc(rule.name)+"</b>："+done+" / "+pool.length}}));rows=rows.concat(batch.filter(Boolean));if(i+4<pool.length)await sleep(350)}
-    var usedSnapshot=false;if(!rows.length&&state.snapshot&&state.snapshot.candidates){usedSnapshot=true;rows=state.snapshot.candidates.map(snapshotRow)}
-    var uniqueStrategy={};rows.forEach(function(x){var old=uniqueStrategy[x.code];if(!old)uniqueStrategy[x.code]=x;else if(old.sector!==x.sector)old.sector=old.sector+" / "+x.sector});rows=Object.keys(uniqueStrategy).map(function(k){return uniqueStrategy[k]});
-    state.strategyRows=rows.filter(rule.test).map(function(x){return Object.assign({},x,{reason:reasonFor(x)})}).sort(function(a,b){return b.score-a.score}).slice(0,20);
-    progress.innerHTML=(usedSnapshot?"实时行情源均不可用，已改用当日定时快照筛选。":"已成功分析 <b>"+rows.length+"</b> 只股票。")+" 找到 <b>"+state.strategyRows.length+"</b> 只完全符合条件的股票。"+(!usedSnapshot&&rows.length<pool.length?" 部分失败记录已写入接口日志。":"");
-    renderTable("#strategyRows",state.strategyRows,false);
-  }catch(e){progress.textContent="策略运行失败："+e.message;$("#strategyRows").innerHTML='<tr><td colspan="12" class="empty">未取得可用策略数据</td></tr>'}
-  finally{$$("[data-strategy]").forEach(function(b){b.disabled=false})}
+    if(!scanCache || scanCache.main!==main || now-scanCache.time>180000 ||
+       closedBars([{date:new Date(now+28800000).toISOString().slice(0,10)}],now).length!==scanCache.closed){
+      progress.textContent="读取活跃池与自选…";
+      let market=[],pool=[],seen=new Set(),rows=[],done=0;
+      try{market=await clist("m:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23",100,"f6")}catch(e){}
+      let fallback=state.snapshot||{};
+      for(let x of [...state.watch,...market,...state.candidates,...(fallback.hot_stocks||[]),...(fallback.candidates||[])]){
+        let code=x.f12||x.code,name=x.f14||x.name;
+        if(!/^(00|30|60|68)\d{4}$/.test(code)||!name||/ST|退/i.test(name)||seen.has(code)||(main&&!isHuShen(code)))continue;
+        seen.add(code);pool.push({code,name});if(pool.length>=120)break;
+      }
+      if(!pool.length)throw Error("无可用股票池，请检查接口日志或添加自选");
+      for(let i=0;i<pool.length;i+=3){
+        await Promise.all(pool.slice(i,i+3).map(async meta=>{
+          try{
+            let raw=await getK(meta.code,101,250), k=closedBars(raw,now).slice(-250);
+            if(!validBars(k))throw Error("完整日线不足或数据异常");
+            let last=k.at(-1),p=k.at(-2);
+            let x=compute(meta,{f58:meta.name,f43:last.close,f170:(last.close/p.close-1)*100,f47:last.volume,
+              f48:last.amount||NaN,_source:raw._source},k);
+            if(!last.amount)x.amount=NaN; x.hits=k.map((_,j)=>j<30?[]:hits(k,j));rows.push(x);
+          }catch(e){logApi("error","系统","策略日线",meta.code,e)}
+          finally{progress.textContent="已扫描 "+(++done)+" / "+pool.length+" 只"}
+        }));
+      }
+      if(!rows.length)throw Error("未取得完整日线，已记录接口日志");
+      let date=rows.map(x=>x.k.at(-1).date).sort().pop();
+      rows=rows.filter(x=>x.k.at(-1).date===date);
+      scanCache={rows,date,main,time:now,stats:replay(rows),total:pool.length,live:market.length,
+        closed:closedBars([{date:new Date(now+28800000).toISOString().slice(0,10)}],now).length};
+    }
+    let {rows,date,stats,total,live}=scanCache;
+    let keys=key==="verified"?Object.keys(stats).filter(s=>stats[s].passed):[key];
+    let result=[];
+    for(let x of rows){
+      let matched=x.hits.at(-1).filter(s=>keys.includes(s));
+      if(!matched.length)continue;
+      result.push({...x,sector:date,signal:matched.map(s=>STRATEGIES[s].name).join(" / "),
+        reason:"量 / 前5日均量 "+fmt(x.vr,2)+" 倍 · 20日年化波动 "+fmt(x.vol20,1)+"%",
+        score:matched.length});
+    }
+    result.sort((a,b)=>b.score-a.score||a.vol20-b.vol20);
+    state.strategyRows=result;
+    progress.textContent=date+" 收盘 · 有效 "+rows.length+"/"+total+" 只 · 命中 "+result.length+" 只"+
+      (live?"":" · 市场列表不可用，仅用自选和已有名单重取日线")+
+      (!keys.length?" · 没有达到历史门槛的策略":"");
+    $("#strategyStats").innerHTML=Object.keys(stats).map(s=>{
+      let t=stats[s];
+      return "<p><b>"+STRATEGIES[s].name+"</b> · "+(!t.sufficient?"样本不足":t.passed?"历史达标":"未达标")+
+        " · 盈利 "+t.wins+"/"+t.n+(t.n?"（"+fmt(100*t.rate,1)+"%） · 平均净收益 "+fmt(t.avg,2)+"%":"")+" · 跳过一字行情 "+t.blocked+" 次</p>";
+    }).join("");
+    renderTable("#strategyRows",result,false);
+  }catch(e){scanCache=null;$("#strategyStats").textContent="";progress.textContent="筛选失败："+e.message;renderTable("#strategyRows",[],false)}
+  finally{buttons.forEach(b=>b.disabled=false)}
 }
 async function loadEvents(){
   try{var res=await fetch("./data/events.json?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw new Error();var j=await res.json();state.events=j.events||[];renderEvents()}

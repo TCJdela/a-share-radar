@@ -43,6 +43,8 @@ jobs:
             echo "value=${{ inputs.report_mode }}" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "0 17 * * 0-5" ]; then
             echo "value=previous" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            echo "value=manual" >> "$GITHUB_OUTPUT"
           else
             echo "value=noon" >> "$GITHUB_OUTPUT"
           fi
@@ -50,11 +52,13 @@ jobs:
         env:
           REPORT_MODE: ${{ steps.mode.outputs.value }}
         run: python scripts/update_report.py
-      - name: Commit report snapshot
+      - name: Commit report snapshot and health
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "a-share-radar-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data reports
+          git add data/health.json
+          if [ "${{ job.status }}" = "success" ]; then git add data reports; fi
           git diff --cached --quiet && exit 0
           git commit -m "data: update ${{ steps.mode.outputs.value }} market report"
           git fetch origin main
@@ -63,6 +67,7 @@ jobs:
 
   deploy-report:
     needs: update-report
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
