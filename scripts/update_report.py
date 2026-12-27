@@ -102,7 +102,7 @@ def series_volume_scale(rows):
     return min((1,100),key=lambda scale:abs(scale-median))
 
 def tencent_klines(code):
-    s=symbol(code);j=get(TENCENT_K,{"param":f"{s},day,,,90,qfq"})
+    s=symbol(code);j=get(TENCENT_K,{"param":f"{s},day,,,250,qfq"})
     root=((j.get("data") or {}).get(s) or {});source_rows=root.get("qfqday") or root.get("day") or []
     if not source_rows: raise ValueError("Tencent kline is empty")
     out=[];previous=None
@@ -119,7 +119,7 @@ def tencent_klines(code):
     return out, "腾讯财经"
 
 def eastmoney_klines(code):
-    j=get(KBASE,{"secid":secid(code),"klt":101,"fqt":1,"lmt":90,"end":"20500101",
+    j=get(KBASE,{"secid":secid(code),"klt":101,"fqt":1,"lmt":250,"end":"20500101",
                  "fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61"})
     source_rows=(j.get("data") or {}).get("klines") or [];out=[]
     for text in source_rows:
@@ -172,11 +172,15 @@ def market_trade_date():
         print("market date eastmoney failed",exc)
     return None
 
-def analyze(raw, board):
+def analyze(raw, board, history=None, expected=None):
     code=raw["f12"]
     k,k_source=klines(code)
     q,q_source=quote(code)
     if len(k)<31: return None
+    if expected and (k[-1]["date"]!=expected or abs(k[-1]["close"]-q["price"])>.02):
+        raise ValueError("K线日期或收盘价不符")
+    if history is not None:
+        history[code]=k
     last,prev=k[-1],k[-2]
     avg5=avg([x["volume"] for x in k[-6:-1]])
     ma=lambda n:avg([x["close"] for x in k[-n:]])
@@ -321,7 +325,9 @@ def write_health(status,details=None):
 
 def main():
     now=datetime.now(ZoneInfo("Asia/Shanghai"))
-    mode=os.getenv("REPORT_MODE","manual")
+    mode=os.getenv("REPORT_MODE","close")
+    if mode=="close" and (now.hour,now.minute)<(15,5):
+        raise RuntimeError("等待收盘，保留上次报告")
     update_events()
     trade_date=market_trade_date()
     if trade_date is None:
@@ -375,20 +381,34 @@ def main():
     inflow=sorted(flow_rows,key=lambda x:num(x.get("f62")),reverse=True)[:5]
     outflow=sorted(flow_rows,key=lambda x:float(x.get("f62") or 0))[:5]
     candidates=[]
+    history={}
     for b in selected:
         try: rows=clist("b:"+b["f12"],18)
         except Exception as exc:
             print("skip board",b.get("f14"),exc);continue
         scored=[]
         for row in rows[:14]:
+            if not re.match(r"^(00|60)",str(row.get("f12",""))) or re.search(r"ST|退",row.get("f14",""),re.I): continue
             try:
-                item=analyze(row,b.get("display_name") or b["f14"])
+                item=analyze(row,b.get("display_name") or b["f14"],history,report_date if mode=="close" else None)
                 if item: scored.append(item)
             except Exception as exc:
                 print("skip stock",row.get("f12"),exc)
         scored.sort(key=lambda x:x["score"],reverse=True)
         for item in scored[:10]: item["announcements"]=announcements(item["code"])
         candidates.extend(scored[:10])
+    if mode=="close":
+        if len(fixed_resolved)<len(fixed):
+            failures.append(f"固定板块匹配 {len(fixed_resolved)}/{len(fixed)}")
+        for code,name in [("600172","黄河旋风"),("603127","昭衍新药"),("000823","超声电子")]:
+            if any(x["code"]==code for x in candidates): continue
+            try:
+                item=analyze({"f12":code,"f14":name},"重点观察",history,report_date)
+                if item:
+                    item["announcements"]=announcements(code)
+                    candidates.append(item)
+            except Exception as exc:
+                print("focus unavailable",code,exc)
     if not candidates:
         write_health("degraded",{"stage":"candidates","error":"没有有效候选数据"})
         raise RuntimeError("无可用行情，保留最近快照")
@@ -415,6 +435,14 @@ def main():
              "hot_stocks":hot_stocks,"candidates":candidates,
              "notice":"成交量统一为股；盘中量速按交易进度校正。技术偏离率不等同于交易所监管口径；报告不构成投资建议。"}
     Path("data").mkdir(exist_ok=True);Path("reports").mkdir(exist_ok=True)
+    if mode=="close":
+        import subprocess
+        from mail_report import render
+        series={code:bars for code,bars in history.items() if re.match(r"^(00|60)",code)}
+        result=subprocess.run(["node","scripts/close.cjs"],input=json.dumps({"date":report_date,"series":series}),
+                              text=True,capture_output=True,check=True)
+        payload["screen"]=json.loads(result.stdout)
+        Path("reports",report_date+"-close.html").write_text(render(payload),encoding="utf-8")
     Path("data/latest.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
     Path("reports",now.strftime("%Y-%m-%d-%H%M")+".json").write_text(json.dumps(payload,ensure_ascii=False,indent=2),encoding="utf-8")
     write_health("partial" if failures else "ok",{"errors":failures,"candidates":len(candidates),"selected_sectors":len(selected),"fixed_resolved":len(fixed_resolved),"fixed_total":len(fixed),"mode":mode})

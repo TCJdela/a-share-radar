@@ -472,6 +472,9 @@ function setHsOnly(value){
   ["#hsOnlyToggle","#strategyHsToggle"].forEach(function(id){var b=$(id);if(b){b.classList.toggle("active",value);b.textContent=value?"✓ 只显示沪深":"只显示沪深"}});
   renderTable("#candidateRows",state.candidates,false);renderTable("#watchRows",state.watchRows,true);if(state.strategyRows.length)renderTable("#strategyRows",state.strategyRows,false);if($("#globalSearch").value)runSearch($("#globalSearch").value);
 }
+if(typeof document==="undefined" && typeof module!=="undefined"){
+  module.exports={STRATEGIES,validBars,hits,replay};return;
+}
 var scanCache=null;
 async function runStrategy(key){
   switchView("strategy");

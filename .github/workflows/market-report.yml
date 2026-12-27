@@ -5,17 +5,11 @@ on:
       report_mode:
         description: 报告类型
         required: true
-        default: manual
+        default: close
         type: choice
-        options: [manual, previous, noon]
-  push:
-    branches: [main]
-    paths:
-      - "scripts/update_report.py"
-      - ".github/workflows/market-report.yml"
+        options: [close, replay]
   schedule:
-    - cron: "0 17 * * 0-5"
-    - cron: "0 4 * * 1-5"
+    - cron: "37 7 * * 1-5"
 
 permissions:
   contents: write
@@ -35,39 +29,38 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Determine report mode
-        id: mode
-        shell: bash
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "value=${{ inputs.report_mode }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "0 17 * * 0-5" ]; then
-            echo "value=previous" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "push" ]; then
-            echo "value=manual" >> "$GITHUB_OUTPUT"
-          else
-            echo "value=noon" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Generate report
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate closed-session report
+        if: inputs.report_mode != 'replay'
         env:
-          REPORT_MODE: ${{ steps.mode.outputs.value }}
+          REPORT_MODE: close
         run: python scripts/update_report.py
+      - name: Replay 2026-12-25 without live data
+        if: inputs.report_mode == 'replay'
+        run: python scripts/mail_report.py reports/2026-12-25-1918.json > replay.html
+      - uses: actions/upload-artifact@v4
+        if: inputs.report_mode == 'replay'
+        with:
+          name: replay
+          path: replay.html
       - name: Commit report snapshot and health
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && inputs.report_mode != 'replay' }}
         run: |
           git config user.name "a-share-radar-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/health.json
           if [ "${{ job.status }}" = "success" ]; then git add data reports; fi
           git diff --cached --quiet && exit 0
-          git commit -m "data: update ${{ steps.mode.outputs.value }} market report"
+          git commit -m "data: update close market report"
           git fetch origin main
           git rebase -X theirs origin/main
           git push
 
   deploy-report:
     needs: update-report
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.report_mode != 'replay' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
