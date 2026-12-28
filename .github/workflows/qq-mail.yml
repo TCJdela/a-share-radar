@@ -10,8 +10,6 @@ on:
         description: 发送类型
         options: [test, close]
         default: test
-  schedule:
-    - cron: "0 10 * * 1-5"
 
 permissions:
   contents: read
