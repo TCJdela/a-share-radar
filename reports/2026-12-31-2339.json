@@ -1,0 +1,239 @@
+{
+  "weak_themes": [],
+  "themes": [],
+  "board_count": 200,
+  "positive_count": 200,
+  "generated_at": "2026-12-31T23:39:45.033297+08:00",
+  "board_errors": [
+    "m:90+t:2: HTTP Error 502: Bad Gateway",
+    "m:90+t:3: HTTP Error 502: Bad Gateway",
+    "铜 f3: HTTP Error 502: Bad Gateway",
+    "铜 f6: HTTP Error 502: Bad Gateway",
+    "IT服务 f3: HTTP Error 502: Bad Gateway",
+    "IT服务 f6: HTTP Error 502: Bad Gateway",
+    "IT服务 f3: HTTP Error 502: Bad Gateway",
+    "IT服务 f6: HTTP Error 502: Bad Gateway",
+    "计算机 f3: HTTP Error 502: Bad Gateway",
+    "计算机 f6: HTTP Error 502: Bad Gateway",
+    "软件开发 f3: HTTP Error 502: Bad Gateway",
+    "软件开发 f6: HTTP Error 502: Bad Gateway",
+    "横向通用软件 f3: HTTP Error 502: Bad Gateway",
+    "横向通用软件 f6: HTTP Error 502: Bad Gateway",
+    "垂直应用软件 f3: HTTP Error 502: Bad Gateway",
+    "垂直应用软件 f6: HTTP Error 502: Bad Gateway",
+    "钼 f3: HTTP Error 502: Bad Gateway",
+    "钼 f6: HTTP Error 502: Bad Gateway",
+    "其他计算机设备 f3: HTTP Error 502: Bad Gateway",
+    "其他计算机设备 f6: HTTP Error 502: Bad Gateway",
+    "计算机设备 f3: HTTP Error 502: Bad Gateway",
+    "计算机设备 f6: HTTP Error 502: Bad Gateway",
+    "综合电商 f3: HTTP Error 502: Bad Gateway",
+    "综合电商 f6: HTTP Error 502: Bad Gateway",
+    "综合电力设备商 f3: HTTP Error 502: Bad Gateway",
+    "综合电力设备商 f6: HTTP Error 502: Bad Gateway",
+    "通信终端及配件 f3: HTTP Error 502: Bad Gateway",
+    "通信终端及配件 f6: HTTP Error 502: Bad Gateway",
+    "钾肥 f3: HTTP Error 502: Bad Gateway",
+    "钾肥 f6: HTTP Error 502: Bad Gateway",
+    "无足够板块样本",
+    "日线策略样本缺失"
+  ],
+  "report_date": "2026-12-31",
+  "mode": "close",
+  "market_status": "open",
+  "source": "个股行情与K线：腾讯财经优先，东方财富容灾；板块目录与公告：东方财富",
+  "fixed_sectors": [
+    {
+      "code": "",
+      "name": "PCB",
+      "pct": null,
+      "resolved": false
+    },
+    {
+      "code": "BK1036",
+      "name": "半导体",
+      "pct": 2.36,
+      "resolved": true
+    },
+    {
+      "code": "BK1215",
+      "name": "光纤",
+      "pct": 3.39,
+      "resolved": true
+    },
+    {
+      "code": "BK0732",
+      "name": "贵金属",
+      "pct": 2.08,
+      "resolved": true
+    },
+    {
+      "code": "BK1027",
+      "name": "小金属",
+      "pct": 2.45,
+      "resolved": true
+    },
+    {
+      "code": "BK1423",
+      "name": "化工",
+      "pct": 2.26,
+      "resolved": true
+    },
+    {
+      "code": "",
+      "name": "天然气",
+      "pct": null,
+      "resolved": false
+    },
+    {
+      "code": "",
+      "name": "农业种植",
+      "pct": null,
+      "resolved": false
+    },
+    {
+      "code": "BK1339",
+      "name": "MLCC",
+      "pct": 1.69,
+      "resolved": true
+    }
+  ],
+  "hot_sectors": [
+    {
+      "code": "BK1448",
+      "name": "横向通用软件",
+      "pct": 11.54
+    },
+    {
+      "code": "BK0737",
+      "name": "软件开发",
+      "pct": 7.67
+    },
+    {
+      "code": "BK1615",
+      "name": "铜",
+      "pct": 6.82
+    },
+    {
+      "code": "BK1296",
+      "name": "视频媒体",
+      "pct": 6.17
+    },
+    {
+      "code": "BK1207",
+      "name": "计算机",
+      "pct": 6.1
+    }
+  ],
+  "attention_pool": [],
+  "selected_sectors": [],
+  "inflow_sectors": [
+    {
+      "code": "BK1207",
+      "name": "计算机",
+      "pct": 6.1,
+      "flow": 13483778304.0
+    },
+    {
+      "code": "BK0737",
+      "name": "软件开发",
+      "pct": 7.67,
+      "flow": 5745015296.0
+    },
+    {
+      "code": "BK1444",
+      "name": "IT服务Ⅲ",
+      "pct": 5.19,
+      "flow": 5653747712.0
+    },
+    {
+      "code": "BK1238",
+      "name": "IT服务Ⅱ",
+      "pct": 5.19,
+      "flow": 5653747712.0
+    },
+    {
+      "code": "BK0478",
+      "name": "有色金属",
+      "pct": 2.55,
+      "flow": 5212823808.0
+    }
+  ],
+  "outflow_sectors": [
+    {
+      "code": "BK1591",
+      "name": "通信网络设备及器件",
+      "pct": 2.21,
+      "flow": -635143680.0
+    },
+    {
+      "code": "BK1041",
+      "name": "医疗器械",
+      "pct": 2.08,
+      "flow": -125324000.0
+    },
+    {
+      "code": "BK1567",
+      "name": "其他专业服务",
+      "pct": 3.6,
+      "flow": -118254522.0
+    },
+    {
+      "code": "BK1043",
+      "name": "专业服务",
+      "pct": 2.17,
+      "flow": -86148272.0
+    },
+    {
+      "code": "BK1335",
+      "name": "面板",
+      "pct": 2.24,
+      "flow": -72809424.0
+    }
+  ],
+  "hot_stocks": [],
+  "candidates": [],
+  "notice": "成交量统一为股；盘中量速按交易进度校正。技术偏离率不等同于交易所监管口径；报告不构成投资建议。",
+  "screen": {
+    "metrics": {
+      "缩量回踩再转强": {
+        "n": 0,
+        "wins": 0,
+        "rate": 0,
+        "avg": 0,
+        "blocked": 0,
+        "sufficient": false,
+        "passed": false
+      },
+      "低波趋势回升": {
+        "n": 0,
+        "wins": 0,
+        "rate": 0,
+        "avg": 0,
+        "blocked": 0,
+        "sufficient": false,
+        "passed": false
+      },
+      "平台放量突破": {
+        "n": 0,
+        "wins": 0,
+        "rate": 0,
+        "avg": 0,
+        "blocked": 0,
+        "sufficient": false,
+        "passed": false
+      },
+      "弱转强": {
+        "n": 0,
+        "wins": 0,
+        "rate": 0,
+        "avg": 0,
+        "blocked": 0,
+        "sufficient": false,
+        "passed": false
+      }
+    },
+    "signals": {},
+    "plans": {}
+  }
+}

@@ -1,57 +1,44 @@
 {
-  "weak_themes": [
-    {
-      "name": "纺织化学制品",
-      "pct": -1.07
-    },
-    {
-      "name": "建筑材料",
-      "pct": -1.07
-    },
-    {
-      "name": "安防设备",
-      "pct": -1.07
-    }
-  ],
+  "weak_themes": [],
   "themes": [],
   "board_count": 200,
-  "positive_count": 92,
-  "generated_at": "2026-12-30T23:29:49.211895+08:00",
+  "positive_count": 200,
+  "generated_at": "2026-12-31T23:39:45.033297+08:00",
   "board_errors": [
     "m:90+t:2: HTTP Error 502: Bad Gateway",
     "m:90+t:3: HTTP Error 502: Bad Gateway",
-    "钨 f3: HTTP Error 502: Bad Gateway",
-    "钨 f6: HTTP Error 502: Bad Gateway",
+    "铜 f3: HTTP Error 502: Bad Gateway",
+    "铜 f6: HTTP Error 502: Bad Gateway",
+    "IT服务 f3: HTTP Error 502: Bad Gateway",
+    "IT服务 f6: HTTP Error 502: Bad Gateway",
+    "IT服务 f3: HTTP Error 502: Bad Gateway",
+    "IT服务 f6: HTTP Error 502: Bad Gateway",
+    "计算机 f3: HTTP Error 502: Bad Gateway",
+    "计算机 f6: HTTP Error 502: Bad Gateway",
+    "软件开发 f3: HTTP Error 502: Bad Gateway",
+    "软件开发 f6: HTTP Error 502: Bad Gateway",
+    "横向通用软件 f3: HTTP Error 502: Bad Gateway",
+    "横向通用软件 f6: HTTP Error 502: Bad Gateway",
+    "垂直应用软件 f3: HTTP Error 502: Bad Gateway",
+    "垂直应用软件 f6: HTTP Error 502: Bad Gateway",
     "钼 f3: HTTP Error 502: Bad Gateway",
     "钼 f6: HTTP Error 502: Bad Gateway",
-    "长材 f3: HTTP Error 502: Bad Gateway",
-    "长材 f6: HTTP Error 502: Bad Gateway",
-    "电池化学品 f3: HTTP Error 502: Bad Gateway",
-    "电池化学品 f6: HTTP Error 502: Bad Gateway",
-    "氨纶 f3: HTTP Error 502: Bad Gateway",
-    "氨纶 f6: HTTP Error 502: Bad Gateway",
-    "稀土 f3: HTTP Error 502: Bad Gateway",
-    "稀土 f6: HTTP Error 502: Bad Gateway",
-    "农业综合 f3: HTTP Error 502: Bad Gateway",
-    "农业综合 f6: HTTP Error 502: Bad Gateway",
-    "农业综合 f3: HTTP Error 502: Bad Gateway",
-    "农业综合 f6: HTTP Error 502: Bad Gateway",
-    "小金属 f3: HTTP Error 502: Bad Gateway",
-    "小金属 f6: HTTP Error 502: Bad Gateway",
-    "铁路运输 f3: HTTP Error 502: Bad Gateway",
-    "铁路运输 f6: HTTP Error 502: Bad Gateway",
-    "股份制银行 f3: HTTP Error 502: Bad Gateway",
-    "股份制银行 f6: HTTP Error 502: Bad Gateway",
-    "保险 f3: HTTP Error 502: Bad Gateway",
-    "保险 f6: HTTP Error 502: Bad Gateway",
-    "保险 f3: HTTP Error 502: Bad Gateway",
-    "保险 f6: HTTP Error 502: Bad Gateway",
-    "国有大型银行 f3: HTTP Error 502: Bad Gateway",
-    "国有大型银行 f6: HTTP Error 502: Bad Gateway",
+    "其他计算机设备 f3: HTTP Error 502: Bad Gateway",
+    "其他计算机设备 f6: HTTP Error 502: Bad Gateway",
+    "计算机设备 f3: HTTP Error 502: Bad Gateway",
+    "计算机设备 f6: HTTP Error 502: Bad Gateway",
+    "综合电商 f3: HTTP Error 502: Bad Gateway",
+    "综合电商 f6: HTTP Error 502: Bad Gateway",
+    "综合电力设备商 f3: HTTP Error 502: Bad Gateway",
+    "综合电力设备商 f6: HTTP Error 502: Bad Gateway",
+    "通信终端及配件 f3: HTTP Error 502: Bad Gateway",
+    "通信终端及配件 f6: HTTP Error 502: Bad Gateway",
+    "钾肥 f3: HTTP Error 502: Bad Gateway",
+    "钾肥 f6: HTTP Error 502: Bad Gateway",
     "无足够板块样本",
     "日线策略样本缺失"
   ],
-  "report_date": "2026-12-30",
+  "report_date": "2026-12-31",
   "mode": "close",
   "market_status": "open",
   "source": "个股行情与K线：腾讯财经优先，东方财富容灾；板块目录与公告：东方财富",
@@ -63,33 +50,33 @@
       "resolved": false
     },
     {
-      "code": "",
+      "code": "BK1036",
       "name": "半导体",
-      "pct": null,
-      "resolved": false
+      "pct": 2.36,
+      "resolved": true
     },
     {
-      "code": "",
+      "code": "BK1215",
       "name": "光纤",
-      "pct": null,
-      "resolved": false
+      "pct": 3.39,
+      "resolved": true
     },
     {
-      "code": "BK1617",
+      "code": "BK0732",
       "name": "贵金属",
-      "pct": 0.15,
+      "pct": 2.08,
       "resolved": true
     },
     {
       "code": "BK1027",
       "name": "小金属",
-      "pct": 2.55,
+      "pct": 2.45,
       "resolved": true
     },
     {
-      "code": "BK1569",
+      "code": "BK1423",
       "name": "化工",
-      "pct": 1.17,
+      "pct": 2.26,
       "resolved": true
     },
     {
@@ -105,103 +92,103 @@
       "resolved": false
     },
     {
-      "code": "",
+      "code": "BK1339",
       "name": "MLCC",
-      "pct": null,
-      "resolved": false
+      "pct": 1.69,
+      "resolved": true
     }
   ],
   "hot_sectors": [
     {
-      "code": "BK1623",
-      "name": "钼",
-      "pct": 8.32
+      "code": "BK1448",
+      "name": "横向通用软件",
+      "pct": 11.54
     },
     {
-      "code": "BK1625",
-      "name": "钨",
-      "pct": 5.94
+      "code": "BK0737",
+      "name": "软件开发",
+      "pct": 7.67
     },
     {
-      "code": "BK1412",
-      "name": "氨纶",
-      "pct": 4.57
+      "code": "BK1615",
+      "name": "铜",
+      "pct": 6.82
     },
     {
-      "code": "BK1369",
-      "name": "长材",
-      "pct": 4.46
+      "code": "BK1296",
+      "name": "视频媒体",
+      "pct": 6.17
     },
     {
-      "code": "BK1302",
-      "name": "电池化学品",
-      "pct": 3.25
+      "code": "BK1207",
+      "name": "计算机",
+      "pct": 6.1
     }
   ],
   "attention_pool": [],
   "selected_sectors": [],
   "inflow_sectors": [
     {
-      "code": "BK1033",
-      "name": "电池",
-      "pct": 1.27,
-      "flow": 3563024384.0
+      "code": "BK1207",
+      "name": "计算机",
+      "pct": 6.1,
+      "flow": 13483778304.0
     },
     {
-      "code": "BK1302",
-      "name": "电池化学品",
-      "pct": 3.25,
-      "flow": 2017822048.0
+      "code": "BK0737",
+      "name": "软件开发",
+      "pct": 7.67,
+      "flow": 5745015296.0
+    },
+    {
+      "code": "BK1444",
+      "name": "IT服务Ⅲ",
+      "pct": 5.19,
+      "flow": 5653747712.0
+    },
+    {
+      "code": "BK1238",
+      "name": "IT服务Ⅱ",
+      "pct": 5.19,
+      "flow": 5653747712.0
     },
     {
       "code": "BK0478",
       "name": "有色金属",
-      "pct": -0.08,
-      "flow": 1812210176.0
-    },
-    {
-      "code": "BK1303",
-      "name": "锂电池",
-      "pct": 0.44,
-      "flow": 1558398176.0
-    },
-    {
-      "code": "BK1027",
-      "name": "小金属",
       "pct": 2.55,
-      "flow": 1539848496.0
+      "flow": 5212823808.0
     }
   ],
   "outflow_sectors": [
     {
-      "code": "BK1366",
-      "name": "证券Ⅲ",
-      "pct": -0.13,
-      "flow": -900846384.0
+      "code": "BK1591",
+      "name": "通信网络设备及器件",
+      "pct": 2.21,
+      "flow": -635143680.0
     },
     {
-      "code": "BK0473",
-      "name": "证券Ⅱ",
-      "pct": -0.13,
-      "flow": -900846384.0
+      "code": "BK1041",
+      "name": "医疗器械",
+      "pct": 2.08,
+      "flow": -125324000.0
     },
     {
-      "code": "BK1203",
-      "name": "非银金融",
-      "pct": -0.4,
-      "flow": -758738768.0
+      "code": "BK1567",
+      "name": "其他专业服务",
+      "pct": 3.6,
+      "flow": -118254522.0
     },
     {
-      "code": "BK0437",
-      "name": "煤炭",
-      "pct": 0.8,
-      "flow": -388649792.0
+      "code": "BK1043",
+      "name": "专业服务",
+      "pct": 2.17,
+      "flow": -86148272.0
     },
     {
-      "code": "BK1250",
-      "name": "煤炭开采",
-      "pct": 1.44,
-      "flow": -368648528.0
+      "code": "BK1335",
+      "name": "面板",
+      "pct": 2.24,
+      "flow": -72809424.0
     }
   ],
   "hot_stocks": [],
