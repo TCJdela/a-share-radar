@@ -1,45 +1,7 @@
 {
-  "generated_at": "2026-12-31T23:52:39.398837+08:00",
-  "status": "partial",
+  "generated_at": "2027-01-01T23:59:19.530851+08:00",
+  "status": "closed",
   "details": {
-    "errors": [
-      "m:90+t:2: HTTP Error 502: Bad Gateway",
-      "m:90+t:3: HTTP Error 502: Bad Gateway",
-      "铜 f3: HTTP Error 502: Bad Gateway",
-      "铜 f6: HTTP Error 502: Bad Gateway",
-      "IT服务 f3: HTTP Error 502: Bad Gateway",
-      "IT服务 f6: HTTP Error 502: Bad Gateway",
-      "IT服务 f3: HTTP Error 502: Bad Gateway",
-      "IT服务 f6: HTTP Error 502: Bad Gateway",
-      "计算机 f3: HTTP Error 502: Bad Gateway",
-      "计算机 f6: HTTP Error 502: Bad Gateway",
-      "软件开发 f3: HTTP Error 502: Bad Gateway",
-      "软件开发 f6: HTTP Error 502: Bad Gateway",
-      "横向通用软件 f3: HTTP Error 502: Bad Gateway",
-      "横向通用软件 f6: HTTP Error 502: Bad Gateway",
-      "垂直应用软件 f3: HTTP Error 502: Bad Gateway",
-      "垂直应用软件 f6: HTTP Error 502: Bad Gateway",
-      "钼 f3: HTTP Error 502: Bad Gateway",
-      "钼 f6: HTTP Error 502: Bad Gateway",
-      "其他计算机设备 f3: HTTP Error 502: Bad Gateway",
-      "其他计算机设备 f6: HTTP Error 502: Bad Gateway",
-      "计算机设备 f3: HTTP Error 502: Bad Gateway",
-      "计算机设备 f6: HTTP Error 502: Bad Gateway",
-      "综合电商 f3: HTTP Error 502: Bad Gateway",
-      "综合电商 f6: HTTP Error 502: Bad Gateway",
-      "综合电力设备商 f3: HTTP Error 502: Bad Gateway",
-      "综合电力设备商 f6: HTTP Error 502: Bad Gateway",
-      "通信终端及配件 f3: HTTP Error 502: Bad Gateway",
-      "通信终端及配件 f6: HTTP Error 502: Bad Gateway",
-      "钾肥 f3: HTTP Error 502: Bad Gateway",
-      "钾肥 f6: HTTP Error 502: Bad Gateway",
-      "无足够板块样本",
-      "日线策略样本缺失"
-    ],
-    "candidates": 0,
-    "selected_sectors": 0,
-    "fixed_resolved": 6,
-    "fixed_total": 9,
-    "mode": "close"
+    "last_trading_date": "2026-12-31"
   }
 }
